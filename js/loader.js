@@ -10,7 +10,7 @@
         'Warming up the neon',
         'Almost ready'
     ];
-    var STEP_MS = 450;
+    var STEP_MS = 950;
 
     var list = document.getElementById('loaderSteps');
     var title = document.getElementById('loaderTitle');
@@ -19,7 +19,7 @@
 
     var ticker = setInterval(function () {
         title.textContent = 'Loading ' + ((performance.now() - startTime) / 1000).toFixed(1) + 's';
-    }, 100);
+    }, 150);
 
     function finish() {
         if (done) return;
@@ -32,8 +32,8 @@
             setTimeout(function () {
                 root.classList.remove('is-loading');
                 try { sessionStorage.setItem('loaderSeen', '1'); } catch (e) { }
-            }, 500);
-        }, 600);
+            }, 600);
+        }, 700);
     }
 
     var pageLoaded = new Promise(function (resolve) {
@@ -55,7 +55,7 @@
             pageLoaded.then(finish);
         }
     }
-    setTimeout(nextStep, 300);
+    setTimeout(nextStep, 900);
 
     /* clicking or tapping the loader skips it */
     loader.addEventListener('click', finish);

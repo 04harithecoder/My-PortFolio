@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/loader.css">
     <link rel="stylesheet" href="css/about.css">
+    <link rel="stylesheet" href="css/skills.css">
     <script>
         /* Show the loader only once per browser session, and never with reduced motion */
         (function () {
@@ -78,11 +79,37 @@
 
             <p class="about-tag">I learn by building.</p>
         </section>
+        <section class="skills" id="skills">
+            <div class="skills-inner">
+
+                <div class="skills-intro">
+                    <h2 class="skills-title">MY <span>STACK</span></h2>
+                    <p class="skills-group" id="skillsGroup">Frontend</p>
+                    <p class="skills-hint">Drag, click or use the ↑ ↓ keys</p>
+                    <p class="skills-count" id="skillsCount">01 / 09</p>
+                </div>
+
+                <ul class="skills-wheel" id="skillsWheel" tabindex="0"
+                    aria-label="My skills. Use the up and down arrow keys to browse.">
+                    <li data-group="Frontend"><button type="button" tabindex="-1">HTML</button></li>
+                    <li data-group="Frontend"><button type="button" tabindex="-1">CSS</button></li>
+                    <li data-group="Frontend"><button type="button" tabindex="-1">JavaScript</button></li>
+                    <li data-group="Frontend"><button type="button" tabindex="-1">React</button></li>
+                    <li data-group="Languages"><button type="button" tabindex="-1">Java</button></li>
+                    <li data-group="Languages"><button type="button" tabindex="-1">Python</button></li>
+                    <li data-group="Machine Learning"><button type="button" tabindex="-1">ML</button></li>
+                    <li data-group="Tools"><button type="button" tabindex="-1">Git</button></li>
+                    <li data-group="Tools"><button type="button" tabindex="-1">GitHub</button></li>
+                </ul>
+
+            </div>
+        </section>
     </main>
 
     <script src="js/main.js"></script>
     <script src="js/loader.js"></script>
     <script src="js/about.js"></script>
+    <script src="js/skills.js"></script>
 </body>
 
 </html>
