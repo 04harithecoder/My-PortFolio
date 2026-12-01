@@ -8,7 +8,7 @@
     var fields = form.querySelectorAll('input[required], textarea[required]');
 
     // put the same email you show in the Contact links here, for the fallback message
-    var FALLBACK_EMAIL = 'your-email@example.com';
+    var FALLBACK_EMAIL = '720hariharanoffl@gmail.com';
 
     function say(text, kind) {
         status.className = 'form-status ' + (kind || '');
@@ -47,8 +47,9 @@
             return;
         }
 
-        if (form.action.indexOf('YOUR_FORM_ID') !== -1) {
-            say('The form is not connected yet. Add your Formspree link in the HTML first.', 'err');
+        var key = form.querySelector('[name="access_key"]');
+        if (!key || key.value.indexOf('YOUR_ACCESS_KEY') !== -1) {
+            say('The form is not connected yet. Add your Web3Forms access key in the HTML first.', 'err');
             return;
         }
 
@@ -56,12 +57,17 @@
         button.textContent = 'Sending...';
         say('');
 
+        var data = {};
+        new FormData(form).forEach(function (value, name) { data[name] = value; });
+
         fetch(form.action, {
             method: 'POST',
-            body: new FormData(form),
-            headers: { 'Accept': 'application/json' }
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(data)
         }).then(function (res) {
-            if (res.ok) {
+            return res.json().then(function (result) { return result; }, function () { return {}; });
+        }).then(function (result) {
+            if (result && result.success) {
                 form.reset();
                 say('Thanks! Your message is sent. I will reply soon.', 'ok');
             } else {
